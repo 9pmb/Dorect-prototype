@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorect | Digital Recovery & Mental Health Support</title>
+    <meta name="description"
+        content="Digital recovery and mental-health support for addiction, Nasha Mukti, and depression. Start anonymously, get structured support.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        :root {
+            /* Colors */
+            --color-primary: #0D9488;
+            --color-primary-dark: #0F766E;
+            --color-secondary: #0F172A;
+            --color-accent: #99F6E4;
+            --color-accent-light: #CCFBF1;
+            --color-bg: #FAFAF9;
+            --color-text: #1C1917;
+            --color-text-light: #57534E;
+            --color-white: #FFFFFF;
+            /* Typography */
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        /* Reset & Base */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--color-secondary);
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+            border-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-accent-light);
+            transform: translateY(-1px);
+        }
+
+        /* Utilities */
+        .section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-sm {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .mb-md {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .mb-lg {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Prototype Banner */
+        .prototype-banner {
+            background-color: #FEF3C7;
+            color: #92400E;
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #FCD34D;
+            position: relative;
+            z-index: 2000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--color-text);
+            transition: 0.3s;
+        }
+
+        /* Hero */
+        .hero-section {
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-bg) 0%, #F0FDFA 100%);
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-secondary);
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .trust-text {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            opacity: 0.8;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            background: #111;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .phone-mockup:hover {
+            transform: rotate(0deg) translateY(-10px);
+        }
+
+        .phone-case {
+            background: #fff;
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-screen {
+            background: var(--color-bg);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen-header {
+            height: 40px;
+            background: var(--color-white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid #eee;
+        }
+
+        .app-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .app-content h3 {
+            font-size: 1.2rem;
+            color: var(--color-secondary);
+        }
+
+        .mood-tracker,
+        .cravings-tracker {
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mood-tracker p,
+        .cravings-tracker p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .craving-value {
+            font-weight: bold;
+            color: var(--color-primary);
+            float: right;
+        }
+
+        .emojis {
+            display: flex;
+            justify-content: space-around;
+            font-size: 1.5rem;
+        }
+
+        .craving-slider {
+            width: 100%;
+            accent-color: var(--color-primary);
+        }
+
+        .app-btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin-top: auto;
+            cursor: pointer;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .problem-card {
+            background: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .prob-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .problem-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-secondary);
+        }
+
+        .problem-card p {
+            color: var(--color-text-light);
+        }
+
+        /* How it Works */
+        .bg-accent-light {
+            background-color: #F8FAFC;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: var(--color-primary-dark);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .timeline-step {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            background: #F8FAFC;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto var(--spacing-sm) auto;
+            border: 4px solid #F8FAFC;
+        }
+
+        .timeline-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .timeline-step p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .feature-card {
+            background: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feat-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            background: var(--color-accent-light);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Professionals */
+        .professionals-section {
+            background-color: #F0FDFA;
+        }
+
+        .prof-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .prof-col {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .prof-col h3 {
+            color: var(--color-primary-dark);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.5rem;
+        }
+
+        .prof-list {
+            list-style: none;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .prof-list li {
+            margin-bottom: var(--spacing-sm);
+            padding-left: 25px;
+            position: relative;
+            color: var(--color-text);
+        }
+
+        .prof-list li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        /* Safety */
+        .safety-section {
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        .safety-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            text-align: center;
+        }
+
+        .safety-item {
+            flex: 1;
+            min-width: 250px;
+            padding: var(--spacing-sm);
+        }
+
+        .safety-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .safety-item h3 {
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-item p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .helpline-box {
+            margin-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            text-align: center;
+        }
+
+        .helpline-box a {
+            color: var(--color-accent);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid #eee;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--color-primary);
+            transform: scale(1.05);
+            z-index: 1;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin: var(--spacing-sm) 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            font-weight: 400;
+        }
+
+        .price-features {
+            text-align: left;
+            margin: var(--spacing-md) 0;
+        }
+
+        .price-features li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--color-text-light);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: var(--spacing-sm);
+        }
+
+        /* CTA & Footer */
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.2rem;
+        }
+
+        .cta-section .btn-primary {
+            background: white;
+            color: var(--color-primary);
+            border-color: white;
+        }
+
+        .cta-section .btn-primary:hover {
+            background: var(--color-accent-light);
+            color: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .footer p {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        @media (max-width: 968px) {
+            .navbar .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: var(--shadow-md);
+            }
+
+            .navbar.active .nav-menu {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-sub {
+                margin: 0 auto var(--spacing-md);
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: var(--spacing-md) 0;
+            }
+
+            .timeline {
+                flex-direction: column;
+                gap: var(--spacing-lg);
+            }
+
+            .timeline::before {
+                width: 2px;
+                height: 100%;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .timeline-step {
+                text-align: center;
+                background: transparent;
+            }
+
+            .prof-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Prototype Disclaimer -->
+    <div class="prototype-banner">
+        🚧 <strong>Prototype for Trials:</strong> This is a demo version for testing purposes only. Not the final
+        website.
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Dorect</a>
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#professionals">For Professionals</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+                <a href="#hero" class="btn btn-primary nav-cta">Start Free Check-In</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="container hero-container">
+                <div class="hero-text">
+                    <h1>Digital help for addiction & low mood</h1>
+                    <p class="hero-sub">Self-help toolkit + online professionals + Nasha Mukti Kendra booking.</p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary">Start Free Check-In</a>
+                        <a href="#professionals" class="btn btn-secondary">Book a Licensed Expert</a>
+                    </div>
+                    <p class="trust-text">Not a hospital. Not for emergencies. We guide you to the right help.</p>
+                </div>
+                <div class="hero-visual">
+                    <!-- CSS Phone Mockup -->
+                    <div class="phone-mockup">
+                        <div class="phone-case">
+                            <div class="phone-screen">
+                                <div class="screen-header">
+                                    <span class="time">9:41</span>
+                                    <div class="status-icons">
+                                        <span>Items</span>
+                                    </div>
+                                </div>
+                                <div class="app-content">
+                                    <h3>Daily Check-in</h3>
+                                    <div class="mood-tracker">
+                                        <p>How do you feel today?</p>
+                                        <div class="emojis">
+                                            <span>😊</span>
+                                            <span>😐</span>
+                                            <span>😔</span>
+                                        </div>
+                                    </div>
+                                    <div class="cravings-tracker">
+                                        <p>Cravings Level</p>
+                                        <input type="range" min="0" max="10" value="3" class="craving-slider">
+                                    </div>
+                                    <button class="app-btn">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section id="problem" class="section problem-section">
+            <div class="container text-center">
+                <h2 class="mb-lg">Why is getting help so hard?</h2>
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="prob-icon">😶</div>
+                        <h3>The Stigma</h3>
+                        <p>People hide addiction and depression due to fear of judgement from society and family.</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="prob-icon">🏥</div>
+                        <h3>Hard to Access</h3>
+                        <p>Nasha Mukti Kendras can feel scary, expensive, and difficult to approach directly.</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="prob-icon">🧩</div>
+                        <h3>Fragmented Care</h3>
+                        <p>No single place to start anonymously, track progress, and then reach trusted experts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section bg-accent-light">
+            <div class="container text-center">
+                <h2 class="mb-lg">How Dorect works</h2>
+                <div class="timeline">
+                    <div class="timeline-step">
+                        <div class="step-number">1</div>
+                        <h3>Check-in Anonymously</h3>
+                        <p>2-minute assessment about habits, cravings, mood, and impact on life.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-number">2</div>
+                        <h3>Get your Recovery Toolkit</h3>
+                        <p>Daily check-ins, sober streaks, mood & trigger logs, and simple tasks.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-number">3</div>
+                        <h3>Connect to Experts</h3>
+                        <p>Book online sessions with licensed professionals or verified Nasha Mukti Kendras.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="text-center mb-lg">
+                    <h2>Everything you need for recovery</h2>
+                    <p>Tools designed to help you build healthy habits.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feat-icon">🔥</div>
+                        <h3>Daily Check-ins</h3>
+                        <p>Track your sober streaks and build momentum every single day.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon">📝</div>
+                        <h3>Mood Journaling</h3>
+                        <p>Log triggers and emotions with simple charts to understand patterns.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon">📅</div>
+                        <h3>Guided Programs</h3>
+                        <p>7-day and 30-day step-by-step plans for alcohol, nicotine, and more.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon">📹</div>
+                        <h3>Online Sessions</h3>
+                        <p>Secure video/audio calls with licensed psychologists and psychiatrists.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon">🏥</div>
+                        <h3>Kendra Appointments</h3>
+                        <p>Request trusted appointments with verified Nasha Mukti Kendras nearby.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon">🛡️</div>
+                        <h3>Relapse Prevention</h3>
+                        <p>Structured follow-ups and reminders after rehab or counselling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professionals Section -->
+        <section id="professionals" class="section professionals-section">
+            <div class="container">
+                <div class="text-center mb-lg">
+                    <h2>Built to work with professionals, not replace them.</h2>
+                </div>
+                <div class="prof-container">
+                    <div class="prof-col">
+                        <h3>For Doctors & Therapists</h3>
+                        <ul class="prof-list">
+                            <li>Conduct online appointments securely.</li>
+                            <li>View patient history (check-ins, triggers) for better context.</li>
+                            <li>Earn from tele-consultations on your schedule.</li>
+                        </ul>
+                        <a href="mailto:doctors@dorect.in" class="btn btn-secondary">Join as an Expert</a>
+                    </div>
+                    <div class="prof-col">
+                        <h3>For Nasha Mukti Kendras</h3>
+                        <ul class="prof-list">
+                            <li>Digital pre-screening of potential patients.</li>
+                            <li>Receive qualified online inquiries instead of random calls.</li>
+                            <li>Structured digital follow-up tools after patient discharge.</li>
+                        </ul>
+                        <a href="mailto:partners@dorect.in" class="btn btn-primary">Partner with Dorect</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Section -->
+        <section id="safety" class="section safety-section">
+            <div class="container">
+                <div class="text-center mb-lg">
+                    <h2>Your Safety & Privacy First</h2>
+                </div>
+                <div class="safety-grid">
+                    <div class="safety-item">
+                        <div class="safety-icon">🔒</div>
+                        <h3>Anonymous</h3>
+                        <p>Sign up with a nickname. No profile photo required.</p>
+                    </div>
+                    <div class="safety-item">
+                        <div class="safety-icon">🛡️</div>
+                        <h3>Encrypted</h3>
+                        <p>Your data is encrypted in transit. We store minimal information.</p>
+                    </div>
+                    <div class="safety-item">
+                        <div class="safety-icon">⚠️</div>
+                        <h3>Not for Emergencies</h3>
+                        <p>We are a self-help and guidance platform, not a crisis center.</p>
+                    </div>
+                </div>
+                <div class="helpline-box">
+                    <p>In crisis? Call <a href="tel:14416">Tele MANAS (14416)</a> or your local emergency services
+                        immediately.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section">
+            <div class="container">
+                <div class="text-center mb-lg">
+                    <h2>Simple, Transparent Pricing</h2>
+                    <p>No hidden fees. Pay only for what you need.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <div class="price">₹0<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>Core self-help tools</li>
+                            <li>Daily check-ins</li>
+                            <li>Community resources</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Start Free</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3>Plus</h3>
+                        <div class="price">₹99<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>Everything in Free</li>
+                            <li>Longer history tracking</li>
+                            <li>More guided programs</li>
+                            <li>Priority support</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Get Plus</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Care</h3>
+                        <div class="price">Pay<span>/Session</span></div>
+                        <ul class="price-features">
+                            <li>1-on-1 Online Sessions</li>
+                            <li>Verified Doctors</li>
+                            <li>Kendra Booking Assistance</li>
+                        </ul>
+                        <a href="#professionals" class="btn btn-secondary">Browse Experts</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section bg-accent-light">
+            <div class="container">
+                <div class="text-center mb-lg">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Is Dorect a Nasha Mukti Kendra?
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, we are a digital platform that helps you connect with verified Nasha Mukti Kendras if
+                                you need inpatient care.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I stay anonymous?
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, absolutely. You can use a nickname and we do not require a profile photo for the
+                                self-help tools.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Is this a replacement for a doctor?
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No. Our self-help tools are for support and habit tracking. For medical advice,
+                                diagnosis, or treatment, please book a session with our licensed professionals.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What if I feel suicidal?
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Please contact Tele-MANAS at 14416 or go to the nearest hospital immediately. Dorect is
+                                not an emergency service.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section cta-section">
+            <div class="container">
+                <h2>Ready to take the first step?</h2>
+                <p>Start anonymously today. No pressure, just support.</p>
+                <a href="#hero" class="btn btn-primary">Start Free Check-In</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer section">
+        <div class="container text-center">
+            <div class="logo mb-sm">Dorect</div>
+            <p class="mb-sm">Digital recovery and mental-health support.</p>
+            <p style="font-size: 0.8rem; opacity: 0.7;">
+                Disclaimer: Dorect is not a medical emergency service. <br>
+                For immediate danger, call <a href="tel:112" style="text-decoration: underline;">112</a> or <a
+                    href="tel:14416" style="text-decoration: underline;">14416</a>.
+            </p>
+            <div style="margin-top: var(--spacing-md); opacity: 0.5; font-size: 0.8rem;">
+                &copy; 2025 Dorect. All rights reserved.
+            </div>
+        </div>
+
+    <!-- About Developer -->
+    <section class="section" id="about-developer">
+        <div class="container text-center">
+            <h2 class="mb-sm">About the Developer</h2>
+            <p class="mb-md">Developer: Aditya</p>
+            <p>
+                <a href="https://www.linkedin.com/in/aditya-raj-jha-815269343/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                &nbsp;|&nbsp;
+                <a href="https://github.com/9pmb" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+        </div>
+    </section>
+
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navbar = document.querySelector('.navbar');
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navbar.classList.toggle('active');
+                });
+            }
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) otherItem.classList.remove('active');
+                    });
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Slider Interactivity
+            const slider = document.querySelector('.craving-slider');
+            const cravingsLabel = document.querySelector('.cravings-tracker p');
+            if (slider && cravingsLabel) {
+                const updateSlider = () => {
+                    const val = slider.value;
+                    const originalText = 'Cravings Level';
+                    cravingsLabel.innerHTML = originalText + `<span class="craving-value">${val}/10</span>`;
+                };
+                slider.addEventListener('input', updateSlider);
+                updateSlider();
+            }
+
+            // Scroll Animations
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, observerOptions);
+            document.querySelectorAll('.section, .feature-card, .timeline-step, .pricing-card, .problem-card').forEach(el => {
+                el.classList.add('fade-in-up');
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
